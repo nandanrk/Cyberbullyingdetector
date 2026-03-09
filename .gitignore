@@ -17,11 +17,11 @@ ENV/
 *.joblib
 *.keras
 
-# Data files
-*.csv
-*.json
-*.txt
-ml-models/data/*
+# Data files (only in ml-models/data directory)
+ml-models/data/*.csv
+ml-models/data/*.json
+ml-models/data/*.txt
+ml-models/data/*.zip
 !ml-models/data/.gitkeep
 
 # Node modules
@@ -41,6 +41,10 @@ build/
 # OS
 .DS_Store
 Thumbs.db
+
+# Temp/debug output
+*_err.txt
+*_out.txt
 
 # Environment variables
 .env
