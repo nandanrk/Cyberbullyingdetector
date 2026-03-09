@@ -1,0 +1,274 @@
+/* ─────────────────────────────────────────────
+   InputForm — polished analysis card
+───────────────────────────────────────────── */
+
+.input-form-container {
+    background: rgba(17, 24, 39, 0.85);
+    backdrop-filter: blur(16px);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(99, 102, 241, 0.15);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    transition: box-shadow 0.3s ease;
+}
+
+.input-form-container:hover {
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(99, 102, 241, 0.25);
+}
+
+/* ── Header ── */
+.form-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-header-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 0.875rem;
+    background: rgba(99, 102, 241, 0.15);
+    border: 1.5px solid rgba(99, 102, 241, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.form-header-text h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: rgba(226, 232, 240, 0.95);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.2rem;
+}
+
+.form-header-text p {
+    color: rgba(100, 116, 139, 0.9);
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* ── Textarea ── */
+.textarea-wrapper {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.text-input {
+    width: 100%;
+    padding: 1rem 1rem 2rem 1rem;
+    border: 1.5px solid rgba(99, 102, 241, 0.2);
+    border-radius: 0.875rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 140px;
+    transition: var(--transition);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(226, 232, 240, 0.95);
+    line-height: 1.6;
+}
+
+.text-input:focus {
+    outline: none;
+    border-color: rgba(99, 102, 241, 0.5);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.text-input:disabled {
+    background: rgba(255, 255, 255, 0.02);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.text-input::placeholder {
+    color: rgba(100, 116, 139, 0.6);
+}
+
+.char-counter {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 1rem;
+    font-size: 0.75rem;
+    color: var(--gray-400);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
+.char-counter .warning {
+    color: var(--warning);
+}
+
+.char-counter .danger {
+    color: var(--danger);
+}
+
+/* ── Actions ── */
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.btn {
+    padding: 0.875rem 1.5rem;
+    border: none;
+    border-radius: 0.875rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+    font-family: inherit;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Shimmer on hover */
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+}
+
+.btn:hover:not(:disabled)::after {
+    transform: translateX(100%);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    flex: 1;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+    letter-spacing: 0.01em;
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.5);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--gray-600);
+    border: 2px solid var(--gray-200);
+    padding: 0.875rem 1.25rem;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--gray-50);
+    border-color: var(--gray-400);
+    color: var(--gray-800);
+}
+
+/* ── Spinner ── */
+.spinner {
+    width: 17px;
+    height: 17px;
+    border: 2.5px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.65s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Loading skeleton pulse while analyzing ── */
+.btn-primary:disabled .spinner {
+    display: inline-block;
+}
+
+/* ── Quick Examples ── */
+.quick-examples {
+    padding-top: 1.125rem;
+    border-top: 1px solid rgba(99, 102, 241, 0.12);
+}
+
+.examples-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: rgba(100, 116, 139, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.6rem;
+}
+
+.example-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.example-chip {
+    padding: 0.4rem 0.875rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(99, 102, 241, 0.2);
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(148, 163, 184, 0.9);
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.example-chip:hover:not(:disabled) {
+    background: rgba(99, 102, 241, 0.15);
+    border-color: rgba(99, 102, 241, 0.5);
+    color: #818cf8;
+    transform: translateY(-1px);
+}
+
+.example-chip:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* ── Responsive ── */
+@media (max-width: 540px) {
+    .input-form-container {
+        padding: 1.5rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .example-chips {
+        flex-direction: column;
+    }
+
+    .example-chip {
+        text-align: center;
+        border-radius: 0.75rem;
+    }
+}
